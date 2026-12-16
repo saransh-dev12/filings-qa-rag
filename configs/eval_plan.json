@@ -1,0 +1,22 @@
+{
+  "description": "Every evaluation run reported in docs/RESULTS.md. Run with `make eval-all`.",
+  "seed": 0,
+  "runs": [
+    {"name": "retrieval-bm25", "mode": "bm25", "rerank": false, "chunk_words": 256, "chunk_overlap": 32, "embedder": "st", "reranker": "none"},
+    {"name": "retrieval-dense", "mode": "dense", "rerank": false, "chunk_words": 256, "chunk_overlap": 32, "embedder": "st", "reranker": "none"},
+    {"name": "retrieval-hybrid", "mode": "hybrid", "rerank": false, "chunk_words": 256, "chunk_overlap": 32, "embedder": "st", "reranker": "none"},
+    {"name": "retrieval-hybrid-ce", "mode": "hybrid", "rerank": true, "chunk_words": 256, "chunk_overlap": 32, "embedder": "st", "reranker": "ce"},
+    {"name": "ablate-chunk-128", "mode": "hybrid", "rerank": true, "chunk_words": 128, "chunk_overlap": 16, "embedder": "st", "reranker": "ce"},
+    {"name": "ablate-chunk-512", "mode": "hybrid", "rerank": true, "chunk_words": 512, "chunk_overlap": 64, "embedder": "st", "reranker": "ce"},
+    {"name": "ablate-rerank-off", "mode": "hybrid", "rerank": false, "chunk_words": 256, "chunk_overlap": 32, "embedder": "st", "reranker": "none"},
+    {"name": "ablate-rerank-lexical", "mode": "hybrid", "rerank": true, "chunk_words": 256, "chunk_overlap": 32, "embedder": "st", "reranker": "lexical"}
+  ],
+  "tables": [
+    {"title": "Retrieval and reranking (chunks of 256 words, mock generator)",
+     "runs": ["retrieval-bm25", "retrieval-dense", "retrieval-hybrid", "retrieval-hybrid-ce"]},
+    {"title": "Ablation: chunk size (hybrid + cross-encoder rerank)",
+     "runs": ["ablate-chunk-128", "retrieval-hybrid-ce", "ablate-chunk-512"]},
+    {"title": "Ablation: reranker on / off (hybrid, 256-word chunks)",
+     "runs": ["retrieval-hybrid", "ablate-rerank-off", "retrieval-hybrid-ce", "ablate-rerank-lexical"]}
+  ]
+}

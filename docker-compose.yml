@@ -1,0 +1,39 @@
+# Local stack: Postgres 16 with pgvector, plus the API.
+#   docker compose up -d db        # database only (what `make db-up` runs)
+#   docker compose up --build      # database + API on http://localhost:8000
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: filings
+      POSTGRES_PASSWORD: filings
+      POSTGRES_DB: filings
+    ports:
+      - "55432:5432"  # host port 55432: 5432 is often taken by a local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U filings -d filings"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      args:
+        WITH_ML: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FILINGS_QA_DSN: postgresql://filings:filings@db:5432/filings
+      FILINGS_QA_EMBEDDER: ${FILINGS_QA_EMBEDDER:-hash}
+      FILINGS_QA_RERANKER: ${FILINGS_QA_RERANKER:-lexical}
+      FILINGS_QA_LLM: ${FILINGS_QA_LLM:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

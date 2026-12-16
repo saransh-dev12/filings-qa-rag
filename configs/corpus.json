@@ -1,0 +1,11 @@
+{
+  "description": "Public SEC filers across fintech and large-cap tech. CIKs are public EDGAR identifiers.",
+  "forms": {"10-K": 2, "10-Q": 1},
+  "companies": [
+    {"cik": 320193, "ticker": "AAPL"},
+    {"cik": 789019, "ticker": "MSFT"},
+    {"cik": 19617, "ticker": "JPM"},
+    {"cik": 1403161, "ticker": "V"},
+    {"cik": 1633917, "ticker": "PYPL"}
+  ]
+}

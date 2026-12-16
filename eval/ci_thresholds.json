@@ -1,0 +1,8 @@
+{
+  "description": "Regression floors for `make eval-ci` (CI fixture: 8 questions from the Apple Q3 FY26 10-Q, hash embedder, lexical reranker, mock LLM). Set just below the values measured in the first recorded run; they guard against regressions and are not quality claims about the full corpus.",
+  "minimum": {
+    "recall@5": 0.9,
+    "reciprocal_rank": 0.5,
+    "faithfulness": 0.9
+  }
+}

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+build/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+mlruns/
+*.pt
+*.ckpt
+
+# Large, re-creatable corpus artifacts. Rebuild with `make ingest process index`.
+# Committed: configs/ (incl. corpus_manifest.json), eval/ (questions, fixtures, results).
+data/
