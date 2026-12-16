@@ -158,3 +158,6 @@ Dockerfile, docker-compose.yml, Makefile, .github/workflows/ci.yml
 | Model-size ablation | not done |
 
 Not pushed. No remote is configured.
+
+## Design
+See [docs/DESIGN.md](docs/DESIGN.md) for the high-level design and [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) for the plan.
