@@ -150,7 +150,7 @@ Dockerfile, docker-compose.yml, Makefile, .github/workflows/ci.yml
 | Postgres + pgvector index, docker-compose | done; compose DB verified; API image built and smoke-tested |
 | BM25, dense, hybrid retrieval | done |
 | Cross-encoder reranker | done (CPU); lowered recall on this set |
-| Hand-labelled eval set (≥100) | done; 106 questions, all evidence verified present |
+| Labelled eval set (≥100) | done; 106 questions labelled by an automated annotator, evidence verified present |
 | Metrics, ablations | done; see `docs/RESULTS.md` |
 | FastAPI service, Dockerfile | done |
 | Citation-grounded generation, Anthropic backend | implemented and unit-tested; **live API not run** |

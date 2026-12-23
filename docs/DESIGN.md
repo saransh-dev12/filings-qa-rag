@@ -9,7 +9,7 @@ Answer analyst-style questions about company filings with passages the user can 
 3. **Indexing**: Postgres + pgvector for dense vectors; BM25 for lexical search.
 4. **Retrieval**: hybrid (BM25 + dense) with a cross-encoder reranker.
 5. **Generation**: pluggable LLM interface, citation-grounded answers; deterministic offline backend for tests and CI.
-6. **Evaluation**: hand-labelled question set in `eval/`; recall@k, MRR, faithfulness, latency, cost per query; ablations (chunk size, reranker on/off).
+6. **Evaluation**: labelled question set in `eval/` (labels written by an automated annotator); recall@k, MRR, faithfulness, latency, cost per query; ablations (chunk size, reranker on/off).
 7. **Serving**: FastAPI service, docker-compose for Postgres, Docker image, eval run in CI.
 
 ## Stack
